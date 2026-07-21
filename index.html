@@ -3,110 +3,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rashtriya Nagrik Sewa Samiti</title>
+  <title>Rashtriya Nagrik Sewa Samiti | Non-Profit Organization</title>
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; color: #333; }
-    header { background: #e65100; color: #fff; text-align: center; padding: 30px 15px; }
-    header h1 { margin: 0; font-size: 26px; }
-    header p { margin: 5px 0 0 0; font-size: 14px; opacity: 0.9; }
+    :root {
+      --primary: #0F172A;       /* Rich Dark Navy */
+      --brand: #FF5722;         /* Vibrant Impact Orange */
+      --brand-hover: #E64A19;
+      --bg-light: #F8FAFC;      /* Premium Clean Light Gray */
+      --card-bg: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --border-color: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+    /* HEADER & NAVIGATION */
+    header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; }
+    .brand-logo { font-size: 22px; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+    .brand-logo span { color: var(--brand); }
+    .nav-menu { display: flex; list-style: none; gap: 30px; align-items: center; }
+    .nav-menu a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; transition: all 0.2s ease; }
+    .nav-menu a:hover { color: var(--brand); }
+    .btn-donate { background: var(--brand); color: #fff !important; padding: 10px 24px; border-radius: 50px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 14px rgba(255, 87, 34, 0.3); transition: all 0.3s ease; }
+    .btn-donate:hover { background: var(--brand-hover); transform: translateY(-2px); }
+
+    /* HERO SECTION */
+    .hero { background: radial-gradient(circle at top right, #1E293B, #0F172A); color: #fff; padding: 100px 24px 80px 24px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 300px; height: 300px; background: var(--brand); opacity: 0.15; filter: blur(100px); top: -50px; left: 50%; transform: translateX(-50%); }
+    .tagline { display: inline-block; background: rgba(255, 87, 34, 0.15); border: 1px solid rgba(255, 87, 34, 0.3); color: #FF8A65; padding: 8px 20px; border-radius: 50px; font-size: 14px; font-weight: 700; margin-bottom: 24px; letter-spacing: 0.5px; }
+    .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; max-width: 850px; margin: 0 auto 20px auto; letter-spacing: -1px; }
+    .hero p { font-size: 18px; color: #94A3B8; max-width: 680px; margin: 0 auto 36px auto; font-weight: 400; }
+
+    /* LAYOUT WRAPPER */
+    .wrapper { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+
+    /* STATS STRIP */
+    .stats-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: -110px; position: relative; z-index: 10; }
+    .stat-box { background: var(--card-bg); padding: 32px 24px; border-radius: 16px; text-align: center; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .stat-box h2 { font-size: 38px; font-weight: 800; color: var(--brand); margin-bottom: 4px; }
+    .stat-box p { font-size: 14px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* SECTION HEADINGS */
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head h2 { font-size: 32px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+    .section-head p { color: var(--text-muted); font-size: 16px; margin-top: 8px; }
+
+    /* ABOUT & MISSION CARDS */
+    .content-card { background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-bottom: 60px; }
+    .content-card p { font-size: 17px; color: var(--text-muted); line-height: 1.8; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 70px; }
+    .feature-card { background: var(--card-bg); padding: 36px; border-radius: 20px; border: 1px solid var(--border-color); position: relative; overflow: hidden; transition: transform 0.3s ease; }
+    .feature-card:hover { transform: translateY(-5px); }
+    .feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--brand); }
+    .feature-card h3 { font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+    .feature-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+    /* DONATION SECTION (MODERN LOOK) */
+    .donation-wrap { background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); border: 1px solid var(--border-color); border-radius: 24px; padding: 50px 32px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); }
+    .donation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; margin-top: 32px; }
     
-    .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
-    .section-title { text-align: center; color: #e65100; margin-bottom: 25px; font-size: 24px; }
-    
-    .donation-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-    .card { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); flex: 1; min-width: 290px; max-width: 460px; }
-    .card h3 { color: #e65100; margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px; font-size: 18px; }
-    
-    .qr-container { text-align: center; }
-    .qr-container img { width: 200px; height: auto; border: 1px solid #ddd; padding: 8px; border-radius: 8px; margin: 15px 0; }
-    
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    table td { padding: 8px 0; }
-    table td.bold { font-weight: bold; width: 40%; color: #555; }
-    table td.highlight { font-family: monospace; font-size: 15px; font-weight: bold; color: #000; }
-    
-    .reg-info { background: #fdf3e7; border-left: 4px solid #e65100; padding: 12px; margin-top: 15px; border-radius: 4px; font-size: 13px; line-height: 1.6; }
-    
-    footer { background: #222; color: #fff; text-align: center; padding: 30px 15px; margin-top: 40px; font-size: 14px; line-height: 1.8; }
-    footer h4 { margin: 0 0 10px 0; color: #ff9800; font-size: 18px; }
-    footer p { margin: 4px 0; color: #ccc; }
-    .slogan { color: #ff9800; font-weight: bold; font-size: 15px; margin-top: 10px; }
+    .pay-card { background: #FFFFFF; padding: 36px; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+    .pay-card h3 { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--bg-light); }
+
+    .qr-box { text-align: center; }
+    .qr-box img { width: 210px; height: auto; border-radius: 12px; border: 1px solid var(--border-color); padding: 12px; background: #fff; margin: 15px 0; }
+    .qr-box .org-name { font-weight: 800; font-size: 16px; color: var(--primary); }
+    .qr-box .meta-text { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .bank-table { width: 100%; border-collapse: collapse; }
+    .bank-table td { padding: 12px 0; border-bottom: 1px dashed var(--border-color); font-size: 15px; }
+    .bank-table td.label { color: var(--text-muted); font-weight: 600; width: 40%; }
+    .bank-table td.val { font-weight: 700; color: var(--primary); }
+    .bank-table td.val-highlight { font-family: monospace; font-size: 17px; font-weight: 800; color: var(--brand); }
+
+    .ngo-badge { background: #FFF7ED; border: 1px solid #FFEDD5; padding: 16px; border-radius: 12px; margin-top: 24px; font-size: 13px; color: #9A3412; line-height: 1.7; }
+
+    /* FOOTER */
+    footer { background: var(--primary); color: #94A3B8; padding: 70px 24px 30px 24px; font-size: 14px; margin-top: 80px; }
+    .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .footer-logo { font-size: 24px; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; }
+    .footer-slogan { color: var(--brand); font-weight: 700; font-size: 15px; margin-bottom: 20px; }
+    .footer-address { font-size: 15px; color: #CBD5E1; max-width: 650px; margin: 0 auto 20px auto; }
+    .footer-contact { margin-bottom: 30px; }
+    .footer-contact a { color: #FFFFFF; text-decoration: none; font-weight: 600; margin: 0 10px; }
+    .footer-bottom { border-top: 1px solid #334155; padding-top: 24px; font-size: 13px; color: #64748B; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 16px; }
+      .stats-container { margin-top: -60px; }
+      .wrapper { padding: 40px 16px; }
+      .content-card, .pay-card { padding: 24px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- HEADER SECTION -->
+  <!-- HEADER NAVIGATION -->
   <header>
-    <h1>राष्ट्रीय नागरिक सेवा समिति</h1>
-    <p>RASHTRIYA NAGRIK SEWA SAMITI</p>
-    <p class="slogan" style="color: #fff;">सेवा • समर्पण • संस्कार • सम्मान</p>
+    <div class="nav-container">
+      <a href="#" class="brand-logo">RASHTRIYA <span>NAGRIK SEWA SAMITI</span></a>
+      <ul class="nav-menu">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#mission">Mission & Vision</a></li>
+        <li><a href="#donate" class="btn-donate">Support Our Cause</a></li>
+      </ul>
+    </div>
   </header>
 
-  <div class="container">
-    <h2 class="section-title">Support Our Cause - Support Humanity</h2>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="tagline">सेवा • समर्पण • संस्कार • सम्मान</div>
+    <h1>Empowering Society, Serving Humanity</h1>
+    <p>We are dedicated to social welfare, community growth, and lifting underprivileged lives to create a stronger nation.</p>
+  </section>
 
-    <div class="donation-grid">
-      
-      <!-- CARD 1: QR CODE / UPI PAYMENT -->
-      <div class="card qr-container">
-        <h3>Scan & Donate (UPI / BharatQR)</h3>
-        <!-- Make sure to upload your QR image named 'qr-code.jpg' -->
-        <img src="IMG_null.jpeg" alt="Rashtriya Nagrik Sewa Samiti QR Code">
-        <p style="margin: 5px 0; font-weight: bold;">RASHTRIYA NAGRIK SEWA SAMITI</p>
-        <p style="margin: 3px 0; font-size: 13px; color: #666;">Address: 208003, KANPUR NAGAR, UTTAR PRADESH</p>
-        <p style="margin: 3px 0; font-size: 12px; color: #777;">MID: 022211900738129 | TID: YM642443</p>
-        <p style="margin-top: 10px; font-size: 12px; color: #888;">Accepts: SBI Yono, PhonePe, Google Pay, BHIM, Paytm & All UPI Apps</p>
+  <!-- MAIN WRAPPER -->
+  <div class="wrapper">
+
+    <!-- STATS STRIP -->
+    <div class="stats-container">
+      <div class="stat-box">
+        <h2>100%</h2>
+        <p>Transparency & Trust</p>
       </div>
+      <div class="stat-box">
+        <h2>Active</h2>
+        <p>Social Welfare Projects</p>
+      </div>
+      <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Dedicated Support</p>
+      </div>
+    </div>
 
-      <!-- CARD 2: BANK DIRECT TRANSFER -->
-      <div class="card">
-        <h3>Direct Bank Transfer</h3>
-        <table>
-          <tr>
-            <td class="bold">Account Name:</td>
-            <td>RASHTRIYA NAGRIK SEWA SAMITI</td>
-          </tr>
-          <tr>
-            <td class="bold">Bank Name:</td>
-            <td>State Bank of India (SBI)</td>
-          </tr>
-          <tr>
-            <td class="bold">Account Type:</td>
-            <td>Current Account</td>
-          </tr>
-          <tr>
-            <td class="bold">Account Number:</td>
-            <td class="highlight">45320305299</td>
-          </tr>
-          <tr>
-            <td class="bold">IFSC Code:</td>
-            <td class="highlight">SBIN0000107</td>
-          </tr>
-          <tr>
-            <td class="bold">City:</td>
-            <td>Kanpur, Uttar Pradesh</td>
-          </tr>
-        </table>
+    <!-- ABOUT SECTION -->
+    <section id="about" style="margin-top: 80px;">
+      <div class="section-head">
+        <h2>About Our Samiti</h2>
+        <p>Working selflessly for ground-level transformation across India</p>
+      </div>
+      <div class="content-card">
+        <p><strong>Rashtriya Nagrik Sewa Samiti</strong> works selflessly towards lifting marginalized communities, driving educational reforms, providing health guidance, and supporting citizens across the country. We believe that true national growth happens when every citizen receives equal dignity, support, and care.</p>
+      </div>
+    </section>
 
-        <div class="reg-info">
-          <strong>Official NGO Credentials:</strong><br>
-          • <strong>Reg. No.:</strong> K-22639<br>
-          • <strong>NGO Darpan ID:</strong> UP/2026/1131167<br>
-          • <strong>PAN:</strong> AAOAR0757J
+    <!-- MISSION & VISION -->
+    <section id="mission">
+      <div class="grid-2">
+        <div class="feature-card">
+          <h3>Our Vision</h3>
+          <p>To build an inclusive society where every single citizen has access to basic necessities, proper education, ethical rights, and social security, ensuring a life of dignity for all.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Our Mission</h3>
+          <p>To organize regular ground campaigns for education, health support, human rights realization, and poverty reduction, directly connecting helpful citizens with people in need.</p>
         </div>
       </div>
+    </section>
 
-    </div>
+    <!-- DONATION SECTION (ALL INTEGRATED DETAILS) -->
+    <section id="donate" class="donation-wrap">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2>Support Our Cause - Support Humanity</h2>
+        <p>Your contribution directly impacts lives on the ground</p>
+      </div>
+
+      <div class="donation-grid">
+        
+        <!-- CARD 1: QR PAYMENT -->
+        <div class="pay-card qr-box">
+          <h3>Scan & Donate (UPI / BharatQR)</h3>
+          <img src="IMG_null.jpeg" alt="Rashtriya Nagrik Sewa Samiti SBI Yono QR Code">
+          <p class="org-name">RASHTRIYA NAGRIK SEWA SAMITI</p>
+          <p class="meta-text">Location: 208003, KANPUR NAGAR, UTTAR PRADESH</p>
+          <p class="meta-text" style="font-family: monospace;">MID: 022211900738129 | TID: YM642443</p>
+          <p style="margin-top: 16px; font-size: 13px; color: var(--brand); font-weight: 700;">Accepts SBI Yono, PhonePe, Google Pay, BHIM, Paytm & All UPI Apps</p>
+        </div>
+
+        <!-- CARD 2: DIRECT BANK TRANSFER -->
+        <div class="pay-card">
+          <h3>Direct Bank Transfer</h3>
+          <table class="bank-table">
+            <tr>
+              <td class="label">Account Name:</td>
+              <td class="val">RASHTRIYA NAGRIK SEWA SAMITI</td>
+            </tr>
+            <tr>
+              <td class="label">Bank Name:</td>
+              <td class="val">State Bank of India (SBI)</td>
+            </tr>
+            <tr>
+              <td class="label">Account Type:</td>
+              <td class="val">Current Account</td>
+            </tr>
+            <tr>
+              <td class="label">Account Number:</td>
+              <td class="val-highlight">45320305299</td>
+            </tr>
+            <tr>
+              <td class="label">IFSC Code:</td>
+              <td class="val-highlight">SBIN0000107</td>
+            </tr>
+            <tr>
+              <td class="label">City:</td>
+              <td class="val">Kanpur, Uttar Pradesh</td>
+            </tr>
+          </table>
+
+          <div class="ngo-badge">
+            <strong>Official NGO Credentials:</strong><br>
+            • <strong>Reg. No.:</strong> K-22639<br>
+            • <strong>NGO Darpan ID:</strong> UP/2026/1131167<br>
+            • <strong>PAN:</strong> AAOAR0757J
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </div>
 
-  <!-- FOOTER / BOTTOM ADDRESS SECTION (AS PER DONATION SLIP) -->
+  <!-- FOOTER SECTION (EXACT UPDATED DETAILS) -->
   <footer>
-    <h4>RASHTRIYA NAGRIK SEWA SAMITI</h4>
-    <p><strong>Registration Number:</strong> K-22639</p>
-    <p><strong>Address:</strong> 7UGF Office No 53, 98, 99, Ganges Mall, Tatmil Chauraha, Kanpur - 208004</p>
-    <p><strong>Mob:</strong> 9555919584 | <strong>Email:</strong> info@rnssknp.org | <strong>Website:</strong> www.rnssknp.org</p>
-    <p class="slogan">सेवा • समर्पण • संस्कार • सम्मान</p>
-    <p style="font-size: 12px; color: #888; margin-top: 15px;">Protecting Fundamental Rights | Serving Society | Building a Stronger India</p>
+    <div class="footer-content">
+      <div class="footer-logo">RASHTRIYA NAGRIK SEWA SAMITI</div>
+      <div class="footer-slogan">सेवा • समर्पण • संस्कार • सम्मान</div>
+      <p style="color: #64748B; font-weight: 600; margin-bottom: 8px;">Registration Number: K-22639</p>
+      
+      <p class="footer-address">
+        <strong>Address:</strong> 7UGF Office No 53, 98, 99, Ganges Mall, Tatmil Chauraha, Kanpur - 208004
+      </p>
+
+      <div class="footer-contact">
+        <strong>Mob:</strong> <a href="tel:9555919584">9555919584</a> | 
+        <strong>Email:</strong> <a href="mailto:info@rnssknp.org">info@rnssknp.org</a> | 
+        <strong>Website:</strong> <a href="http://www.rnssknp.org">www.rnssknp.org</a>
+      </div>
+
+      <div class="footer-bottom">
+        Protecting Fundamental Rights | Serving Society | Building a Stronger India
+      </div>
+    </div>
   </footer>
 
 </body>
