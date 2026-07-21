@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
+  <!-- EmailJS SDK Script -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+      emailjs.init("ClKWSbjxQytDBG_Bd");
+    })();
+  </script>
+
   <style>
     :root {
       --primary: #0F172A;       /* Rich Dark Navy */
@@ -331,35 +339,35 @@
         <p style="font-size: 13px; color: var(--text-muted);">Rashtriya Nagrik Sewa Samiti</p>
       </div>
 
-      <form onsubmit="handleFormSubmit(event)">
+      <form id="membershipForm" onsubmit="handleFormSubmit(event)">
         <div class="form-group">
           <label>Selected Membership Category <span>*</span></label>
-          <input type="text" id="selectedPlan" readonly style="background: #F1F5F9; font-weight: 700; color: var(--brand);">
+          <input type="text" id="selectedPlan" name="membership_plan" readonly style="background: #F1F5F9; font-weight: 700; color: var(--brand);">
         </div>
 
         <div class="form-group">
           <label>Full Applicant Name (पूरा नाम) <span>*</span></label>
-          <input type="text" placeholder="Enter your full name" required>
+          <input type="text" name="from_name" placeholder="Enter your full name" required>
         </div>
 
         <div class="form-group">
           <label>Mobile / WhatsApp Number <span>*</span></label>
-          <input type="tel" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+          <input type="tel" name="mobile_number" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
         </div>
 
         <div class="form-group">
           <label>Email Address</label>
-          <input type="email" placeholder="yourname@gmail.com">
+          <input type="email" name="reply_to" placeholder="yourname@gmail.com">
         </div>
 
         <div class="form-group">
           <label>Residential Address (स्थाई पता) <span>*</span></label>
-          <textarea rows="2" placeholder="Full address with City and Pincode" required></textarea>
+          <textarea rows="2" name="address" placeholder="Full address with City and Pincode" required></textarea>
         </div>
 
         <div class="form-group">
           <label>Aadhaar / PAN Number <span>*</span></label>
-          <input type="text" placeholder="Enter Aadhaar or PAN Number" required>
+          <input type="text" name="id_proof" placeholder="Enter Aadhaar or PAN Number" required>
         </div>
 
         <!-- PAYMENT SECTION IN FORM -->
@@ -372,10 +380,10 @@
 
         <div class="form-group">
           <label>Payment UTR / UTR Reference / Transaction ID <span>*</span></label>
-          <input type="text" placeholder="Enter Payment UTR or Transaction Ref No." required>
+          <input type="text" name="utr_number" placeholder="Enter Payment UTR or Transaction Ref No." required>
         </div>
 
-        <button type="submit" class="btn-submit-form">Submit Membership Application</button>
+        <button type="submit" id="submitBtn" class="btn-submit-form">Submit Membership Application</button>
       </form>
     </div>
   </div>
@@ -403,7 +411,7 @@
     </div>
   </footer>
 
-  <!-- JAVASCRIPT FOR FORM POPUP INTERACTION -->
+  <!-- JAVASCRIPT FOR FORM POPUP & EMAILJS INTERACTION -->
   <script>
     function openModal(planName) {
       document.getElementById('selectedPlan').value = planName;
@@ -416,8 +424,24 @@
 
     function handleFormSubmit(e) {
       e.preventDefault();
-      alert("धन्यवाद! आपकी सदस्यता आवेदन सफलतापूर्वक जमा हो गई है। हमारी समिति टीम जल्द ही आपके दर्ज मोबाइल नंबर पर सत्यापन (Verification) के लिए संपर्क करेगी।");
-      closeModal();
+      
+      var submitBtn = document.getElementById('submitBtn');
+      submitBtn.innerText = "Submitting Application...";
+      submitBtn.disabled = true;
+
+      // EmailJS Send Function
+      emailjs.sendForm('service_mgkcqk1', 'template_3eeergp', '#membershipForm')
+        .then(function() {
+            alert("धन्यवाद! आपकी सदस्यता आवेदन सफलतापूर्वक जमा हो गई है। हमारी समिति टीम जल्द ही आपके दर्ज मोबाइल नंबर पर सत्यापन (Verification) के लिए संपर्क करेगी।");
+            submitBtn.innerText = "Submit Membership Application";
+            submitBtn.disabled = false;
+            document.getElementById('membershipForm').reset();
+            closeModal();
+        }, function(error) {
+            alert("फॉर्म सबमिट करने में समस्या आई: " + JSON.stringify(error));
+            submitBtn.innerText = "Submit Membership Application";
+            submitBtn.disabled = false;
+        });
     }
 
     // Close modal if clicked outside modal content
