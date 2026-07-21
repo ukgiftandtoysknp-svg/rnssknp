@@ -429,8 +429,8 @@
       submitBtn.innerText = "Submitting Application...";
       submitBtn.disabled = true;
 
-      // EmailJS Send Function
-      emailjs.sendForm('service_mgkcqk1', 'template_3eeergp', '#membershipForm')
+      // EmailJS Send Function (Configured with correct Service ID and active Template ID)
+      emailjs.sendForm('service_mgkcqk1', 'template_blfnxzm', '#membershipForm')
         .then(function() {
             alert("धन्यवाद! आपकी सदस्यता आवेदन सफलतापूर्वक जमा हो गई है। हमारी समिति टीम जल्द ही आपके दर्ज मोबाइल नंबर पर सत्यापन (Verification) के लिए संपर्क करेगी।");
             submitBtn.innerText = "Submit Membership Application";
