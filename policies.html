@@ -3,82 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Legal Policies | Rashtriya Nagrik Sewa Samiti</title>
+  <title>Policies | Rashtriya Nagrik Sewa Samiti</title>
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.7;
-      color: #222;
-      background-color: #f8f9fa;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 900px;
-      margin: 30px auto;
-      background: #ffffff;
-      padding: 35px;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    }
-    h1 {
-      color: #1a4b84;
-      border-bottom: 2px solid #1a4b84;
-      padding-bottom: 10px;
-      font-size: 26px;
-    }
-    h2 {
-      color: #0d3b66;
-      margin-top: 30px;
-      font-size: 20px;
-    }
-    .nav-links {
-      background: #eef4fb;
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 25px;
-    }
-    .nav-links a {
-      margin-right: 18px;
-      color: #1a4b84;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .nav-links a:hover {
-      text-decoration: underline;
-    }
-    .contact-box {
-      background: #f1f5f9;
-      padding: 15px 20px;
-      border-left: 4px solid #1a4b84;
-      margin-top: 25px;
-      border-radius: 4px;
-    }
-    .back-btn {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 10px 18px;
-      background: #1a4b84;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
-      font-size: 14px;
-    }
+    body { font-family: sans-serif; line-height: 1.6; color: #222; background: #f8f9fa; margin: 0; padding: 15px; }
+    .box { max-width: 850px; margin: 15px auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h1 { color: #1a4b84; font-size: 22px; border-bottom: 2px solid #1a4b84; padding-bottom: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .tab-btn { padding: 10px 14px; border: 1px solid #1a4b84; background: #eef4fb; color: #1a4b84; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .tab-btn.active { background: #1a4b84; color: #fff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .contact { background: #f1f5f9; padding: 12px; border-left: 4px solid #1a4b84; margin-top: 20px; font-size: 14px; }
+    .home-btn { display: inline-block; margin-top: 18px; padding: 10px 16px; background: #1a4b84; color: #fff; text-decoration: none; border-radius: 5px; font-size: 14px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Rashtriya Nagrik Sewa Samiti — Legal &amp; Donation Policies</h1>
-    <p><strong>Registration No.:</strong> K-22639 | <strong>Area of Operation:</strong> All India | <strong>Head Office:</strong> Gandhi Nagar / P Road, Kanpur, Uttar Pradesh - 208012</p>
+  <div class="box">
+    <h1>Rashtriya Nagrik Sewa Samiti — Legal Policies</h1>
+    <p style="font-size:14px;"><strong>Reg. No.:</strong> K-22639 | <strong>Area of Operation:</strong> All India | <strong>Office:</strong> Ganges Mall, Tatmil Chauraha, Kanpur - 208004</p>
 
-    <div class="nav-links">
-      <a href="#privacy">Privacy Policy</a>
-      <a href="#terms">Terms &amp; Conditions</a>
-      <a href="#refund">Refund &amp; Cancellation Policy</a>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('privacy', this)">Privacy Policy</button>
+      <button class="tab-btn" onclick="showTab('terms', this)">Terms &amp; Conditions</button>
+      <button class="tab-btn" onclick="showTab('refund', this)">Refund Policy</button>
     </div>
 
-    <section id="privacy">
+    <div id="privacy" class="tab-content active">
       <h2>1. Privacy Policy</h2>
-      <p>Rashtriya Nagrik Sewa Samiti ("we", "our", or "the Organization") respects the privacy of every donor, member, and visitor on <strong>rnssknp.org</strong>. This policy outlines how we collect and protect your personal information.</p>
+      <p>Rashtriya Nagrik Sewa Samiti respects the privacy of every donor and visitor on <strong>rnssknp.org</strong>.</p>
       <ul>
-        <li><strong>Information Collected:</strong> When
+        <li><strong>Data Collected:</strong> We collect donor name, phone number, email, address, and PAN details (required under Income Tax rules for issuing 80G receipts).</li>
+        <li><strong>Payment Security:</strong> Online donations are processed safely via RBI-approved payment gateways (such as Razorpay). We never store card or UPI PIN details.</li>
+        <li><strong>Data Usage:</strong> Donor details are used strictly for receipts, 80G certificates, and statutory compliance. We never sell or share data with third parties.</li>
+      </ul>
+    </div>
+
+    <div id="terms" class="tab-content">
+      <h2>2. Terms &amp; Conditions</h2>
+      <p>By donating or using <strong>rnssknp.org</strong>, you agree to the following terms:</p>
+      <ul>
+        <li><strong>Charitable Use:</strong> All donations are utilized exclusively for social welfare, education, healthcare, and women empowerment programs across India.</li>
+        <li><strong>Indian Donors Only:</strong> Online donations are accepted only from Indian citizens/entities in Indian Rupees (INR).</li>
+        <li><strong>80G Receipt:</strong> Valid PAN details must be provided during payment to receive an official 80G tax-exemption receipt.</li>
+        <li><strong>Jurisdiction:</strong> All disputes are subject to the jurisdiction of courts in Kanpur, Uttar Pradesh.</li>
+      </ul>
+    </div>
+
+    <div id="refund" class="tab-content">
+      <h2>3. Refund &amp; Cancellation Policy</h2>
+      <ul>
+        <li><strong>No General Refunds:</strong> Voluntary donations once processed and receipted cannot be cancelled or refunded.</li>
+        <li><strong>Duplicate / Technical Error:</strong> In case of double deduction or technical error, please email us within <strong>7 days</strong> with transaction proof.</li>
+        <li><strong>Refund Timeline:</strong> Verified technical refunds are credited back to the original payment mode within <strong>7 to 10 working days</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      <strong>Support Contact:</strong> Rashtriya Nagrik Sewa Samiti | Secretary: Gulfisha Shahid | Mob: +91-9555919584 | Email: info@rnssknp.org
+    </div>
+    <a href="index.html" class="home-btn">&larr; Back to Home Page</a>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    const hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById(hash)) {
+      const idx = hash === 'terms' ? 1 : (hash === 'refund' ? 2 : 0);
+      showTab(hash, document.querySelectorAll('.tab-btn')[idx]);
+    }
+  </script>
+</body>
+</html>
